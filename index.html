@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio Nama Kamu</title>
+<meta name="claude:search" content="Website portofolio bertema hitam ungu untuk kreator dan desainer. Berisi profil, karya yang bisa disaring per kategori, layanan, dan formulir kontak lewat WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050308;--panel:#120c1f;--line:#2b1f45;--ink:#f4f0ff;--mute:#a99fc2;--violet:#7c3aed;--lilac:#c4a7ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(3rem,11vw,7rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;margin-bottom:28px}
+h3{font-size:1.35rem}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:9}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none}
+nav div a{margin-left:18px;text-decoration:none;color:var(--mute)}
+nav div a:first-child{margin-left:0}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+.hero p{color:var(--mute);max-width:46ch;margin:22px 0 30px}
+.btn{display:inline-block;background:var(--violet);color:#fff;border:1px solid var(--violet);border-radius:99px;padding:13px 26px;font:600 1rem Figtree,system-ui,sans-serif;text-decoration:none;margin:0 8px 8px 0;cursor:pointer}
+.btn.ghost{background:none;border-color:var(--line);color:var(--ink)}
+.portrait{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:radial-gradient(circle at 50% 30%,#a970ff,#4c1d95 45%,#140a2b 80%);display:grid;place-items:center;box-shadow:0 0 90px #7c3aed55;overflow:hidden;font:800 6rem "Bricolage Grotesque",sans-serif;width:100%;max-width:360px;justify-self:center}
+.portrait img{width:100%;height:100%;object-fit:cover}
+section{padding:70px 0;border-top:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 18px;font:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--lilac);border-color:var(--lilac);color:#160b2e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.thumb{aspect-ratio:16/10;border-radius:18px;margin-bottom:14px;background:linear-gradient(var(--a,135deg),#7c3aed,#1a0d33 60%,#050308);border:1px solid var(--line)}
+.work p,.srv p{color:var(--mute)}
+[hidden]{display:none!important}
+.srv{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,48px)}
+label{display:block;margin-bottom:16px;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+footer{padding:36px 0;color:var(--mute)}
+footer a{margin-right:18px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:40px}.srv{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="logo" href="#home" data-name>Nama Kamu</a><div><a href="#karya">Karya</a><a href="#layanan">Layanan</a><a href="#kontak">Kontak</a></div></nav></header>
+<main class="wrap">
+<div class="hero" id="home">
+  <div>
+    <h1>Halo, saya <span data-name>Nama Kamu</span>.</h1>
+    <p>Desainer dan kreator konten. Saya membantu brand tampil menonjol lewat desain, video, dan website.</p>
+    <a class="btn" href="#karya">Lihat karya</a><a class="btn ghost" href="#kontak">Ajak kerja sama</a>
+  </div>
+  <div class="portrait" id="foto" role="img" aria-label="Tempat foto profil">NK</div>
+</div>
+<section id="karya">
+  <h2>Karya pilihan</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="works"></div>
+</section>
+<section id="layanan">
+  <h2>Yang bisa saya bantu</h2>
+  <div class="srv"><h3>Desain grafis</h3><p>Logo, identitas visual, poster, dan konten media sosial.</p></div>
+  <div class="srv"><h3>Video dan motion</h3><p>Editing reels, video promosi, dan motion graphic.</p></div>
+  <div class="srv"><h3>Website</h3><p>Landing page, company profile, dan portofolio yang nyaman dibuka di ponsel.</p></div>
+</section>
+<section id="kontak">
+  <div class="contact">
+    <h2>Mari bekerja sama</h2>
+    <label>Nama<input id="n" autocomplete="name"></label>
+    <label>Kebutuhan<select id="k"><option>Desain grafis</option><option>Video dan motion</option><option>Website</option><option>Lainnya</option></select></label>
+    <label>Detail<textarea id="d" rows="4"></textarea></label>
+    <a class="btn" id="wa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a id="ig" target="_blank" rel="noopener">Instagram</a><a id="mail">Email</a></footer>
+<script>
+// GANTI DATA DI SINI
+const P={nama:"Nama Kamu",wa:"6280000000000",ig:"https://instagram.com/",email:"email@contoh.com",foto:""};
+const karya=[
+ ["Identitas brand kopi","Desain","Logo, kemasan, dan panduan warna."],
+ ["Video peluncuran produk","Video","Reels 30 detik dengan motion graphic."],
+ ["Website company profile","Website","Halaman responsif dengan formulir kontak."],
+ ["Seri poster acara","Desain","Poster dan materi media sosial."]];
+const $=id=>document.getElementById(id);
+document.querySelectorAll("[data-name]").forEach(e=>e.textContent=P.nama);
+if(P.foto){const i=new Image();i.src=P.foto;i.alt="Foto "+P.nama;$("foto").replaceChildren(i)}
+$("works").innerHTML=karya.map((w,i)=>`<article class="work" data-c="${w[1]}"><div class="thumb" style="--a:${110+i*55}deg"></div><h3>${w[0]}</h3><p>${w[2]}</p></article>`).join("");
+["Semua",...new Set(karya.map(w=>w[1]))].forEach((c,i)=>{
+ const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",!i);
+ b.onclick=()=>{[...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".work").forEach(w=>w.hidden=c!=="Semua"&&w.dataset.c!==c)};
+ $("filters").append(b)});
+function link(){const t=`Halo, saya ${$("n").value||"..."}. Kebutuhan: ${$("k").value}. ${$("d").value}`;$("wa").href=`https://wa.me/${P.wa}?text=${encodeURIComponent(t)}`}
+["n","k","d"].forEach(id=>$(id).addEventListener("input",link));link();
+$("ig").href=P.ig;$("mail").href="mailto:"+P.email;
+</script>
+</body>
+</html>
