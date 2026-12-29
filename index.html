@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Website portofolio bertema hitam ungu untuk kreator dan desainer. Berisi profil, karya yang bisa disaring per kategori, layanan, dan formulir kontak lewat WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050308;--panel:#120c1f;--line:#2b1f45;--ink:#f4f0ff;--mute:#a99fc2;--violet:#7c3aed;--lilac:#c4a7ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#030408;--panel:#0b0f1a;--line:#232a3a;--ink:#ffffff;--mute:#98a2b8;--violet:#0a66ff;--lilac:#7cc4ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif}
@@ -28,14 +28,14 @@ nav div a:first-child{margin-left:0}
 .hero p{color:var(--mute);max-width:46ch;margin:22px 0 30px}
 .btn{display:inline-block;background:var(--violet);color:#fff;border:1px solid var(--violet);border-radius:99px;padding:13px 26px;font:600 1rem Figtree,system-ui,sans-serif;text-decoration:none;margin:0 8px 8px 0;cursor:pointer}
 .btn.ghost{background:none;border-color:var(--line);color:var(--ink)}
-.portrait{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:radial-gradient(circle at 50% 30%,#a970ff,#4c1d95 45%,#140a2b 80%);display:grid;place-items:center;box-shadow:0 0 90px #7c3aed55;overflow:hidden;font:800 6rem "Bricolage Grotesque",sans-serif;width:100%;max-width:360px;justify-self:center}
+.portrait{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:radial-gradient(circle at 50% 30%,#49a8ff,#0432a8 45%,#030a1f 80%);display:grid;place-items:center;box-shadow:0 0 90px #0a66ff55;overflow:hidden;font:800 6rem "Bricolage Grotesque",sans-serif;width:100%;max-width:360px;justify-self:center}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:bottom}
 section{padding:70px 0;border-top:1px solid var(--line)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .filters button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 18px;font:inherit;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--lilac);border-color:var(--lilac);color:#160b2e}
+.filters button[aria-pressed=true]{background:var(--lilac);border-color:var(--lilac);color:#04102b}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
-.thumb{aspect-ratio:16/10;border-radius:18px;margin-bottom:14px;background:linear-gradient(var(--a,135deg),#7c3aed,#1a0d33 60%,#050308);border:1px solid var(--line)}
+.thumb{aspect-ratio:16/10;border-radius:18px;margin-bottom:14px;background:linear-gradient(var(--a,135deg),#0a66ff,#061338 60%,#030408);border:1px solid var(--line)}
 .work p,.srv p{color:var(--mute)}
 [hidden]{display:none!important}
 .srv{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
@@ -63,14 +63,14 @@ header{animation:turun .6s ease backwards}
 .portrait::before{content:"";position:absolute;inset:0;background:#fff;border-radius:inherit;opacity:0;animation:kotak 1s steps(1) .35s}
 @keyframes invert{0%,43.3%,50%,56.7%,63.3%,100%{filter:none}33.3%,46.7%,53.3%,60%{filter:invert(1)}}
 @keyframes kotak{0%,70%,76.7%,83.3%,90%,96.7%,100%{opacity:0}66.7%,73.3%,80%,86.7%,93.3%{opacity:1}}
-.hero h1{background:linear-gradient(105deg,var(--ink) 40%,#a970ff 47%,#fff 50%,#a970ff 53%,var(--ink) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;animation:naik .7s cubic-bezier(.2,.8,.2,1) .2s backwards,kilau 3.5s linear 1.9s infinite}
+.hero h1{background:linear-gradient(105deg,var(--ink) 40%,#49a8ff 47%,#fff 50%,#49a8ff 53%,var(--ink) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;animation:naik .7s cubic-bezier(.2,.8,.2,1) .2s backwards,kilau 3.5s linear 1.9s infinite}
 .portrait::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff1a 43%,#ffffff8c 50%,#ffffff1a 57%,transparent 65%);transform:translateX(-110%);mix-blend-mode:overlay;animation:lewat 3.5s ease-in-out 1.9s infinite}
 @keyframes kilau{from{background-position:100% 0}60%,to{background-position:0 0}}
 @keyframes lewat{from{transform:translateX(-110%)}60%,to{transform:translateX(110%)}}
 @media(prefers-reduced-motion:reduce){header,.hero *,.portrait img{animation:none!important}.portrait::before,.portrait::after{display:none}}
 </style>
 <style>
-:root.terang{color-scheme:light;--bg:#f6f3fc;--panel:#fff;--line:#dcd2f0;--ink:#170f29;--mute:#5d5377;--lilac:#6d28d9}
+:root.terang{color-scheme:light;--bg:#f3f7ff;--panel:#fff;--line:#cfdcf5;--ink:#0a1022;--mute:#4d5a75;--lilac:#0a55d6}
 .terang .filters button[aria-pressed=true]{color:#fff}
 #tombol-tema{display:inline-grid;place-items:center;vertical-align:middle;width:36px;height:36px;margin-left:12px;padding:7px;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:11px}
 #tombol-tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -80,10 +80,25 @@ nav div{margin-left:auto}
 </style>
 <style>
 body{overflow-x:clip}
-.jalan{margin:-30px calc(50% - 50vw) 0;overflow:hidden;background:var(--violet);border-block:3px solid var(--lilac);box-shadow:0 7px 0 #2b1f45,0 0 40px #7c3aed66}
+.jalan{margin:-30px calc(50% - 50vw) 0;overflow:hidden;background:var(--violet);border-block:3px solid var(--lilac);box-shadow:0 7px 0 #232a3a,0 0 40px #0a66ff66}
 .jalan div{display:flex;width:max-content;animation:geser 30s linear infinite}
 .jalan span{flex:none;padding:12px 0;color:#fff;font:800 1.15rem "Bricolage Grotesque",system-ui,sans-serif;white-space:pre}
 @keyframes geser{to{transform:translateX(-50%)}}
+</style>
+<style>
+.btn:not(.ghost),.jalan{background:linear-gradient(100deg,#0432e0,#0a66ff 55%,#2290ff)}
+.jalan{border-color:#49a8ff;box-shadow:0 0 40px #0a66ff55}
+.jalan b{color:#bfe0ff}
+.logo::after{content:"";display:inline-block;width:7px;height:7px;margin-left:3px;border-radius:50%;background:#49a8ff;vertical-align:top}
+header{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#0432e0,#7cc4ff 60%,#232a3a 60%) 1}
+section{border-top:0;position:relative}
+section::before{content:"";position:absolute;top:0;left:0;width:72px;height:2px;background:linear-gradient(90deg,#0432e0,#49a8ff)}
+@media(max-width:420px){nav{gap:4px}nav .logo{font-size:1.02rem}nav div a{margin-left:10px;font-size:.9rem}nav div a:first-child{margin-left:0}}
+.srv h3::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#49a8ff}
+:root:not(.terang) .contact{background:linear-gradient(180deg,#030408 25%,#061a55 60%,#0a55e0 90%,#2290ff)}
+:root:not(.terang) .contact input,:root:not(.terang) .contact select,:root:not(.terang) .contact textarea{background:#030408b3;border-color:#ffffff3d}
+.btn#wa{background:#fff;border-color:#fff;color:#030408}
+.terang .btn#wa{background:#0a55d6;border-color:#0a55d6;color:#fff}
 </style>
 </head>
 <body>
