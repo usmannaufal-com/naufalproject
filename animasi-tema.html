@@ -1,0 +1,64 @@
+<!-- Animasi ganti tema. Tempel seluruh isi file ini tepat di atas </body> -->
+<style>
+  html.terang { filter: invert(1) hue-rotate(180deg); background: #000; }
+  /* foto dan video dikembalikan ke warna asli */
+  html.terang img, html.terang video, html.terang iframe { filter: invert(1) hue-rotate(180deg); }
+
+  #tombol-tema {
+    width: 40px; height: 40px; flex: none; padding: 9px; cursor: pointer;
+    display: inline-grid; place-items: center; vertical-align: middle;
+    background: transparent; color: inherit;
+    border: 1px solid rgba(128,128,128,.4); border-radius: 12px;
+  }
+  #tombol-tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #tombol-tema.melayang { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 999; background: #7c3aed; color: #fff; }
+
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  const bulan = '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  const matahari = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>';
+
+  const btn = document.createElement('button');
+  btn.id = 'tombol-tema';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Ganti tema');
+
+  const terapkan = terang => {
+    root.classList.toggle('terang', terang);
+    btn.innerHTML = terang ? matahari : bulan;
+    try { localStorage.setItem('tema', terang ? 'terang' : 'gelap'); } catch (e) {}
+  };
+
+  // letakkan di menu atas; kalau menunya tersembunyi (HP), tombol melayang di pojok
+  const menu = document.querySelector('a[href="#kontak"]')?.parentElement;
+  (menu || document.body).appendChild(btn);
+  if (!menu || !btn.offsetWidth) {
+    document.body.appendChild(btn);
+    btn.classList.add('melayang');
+  }
+
+  let awal = false;
+  try { awal = localStorage.getItem('tema') === 'terang'; } catch (e) {}
+  terapkan(awal);
+
+  btn.addEventListener('click', () => {
+    const terang = !root.classList.contains('terang');
+    const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || diam) return terapkan(terang);
+
+    const k = btn.getBoundingClientRect();
+    const x = k.left + k.width / 2, y = k.top + k.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    document.startViewTransition(() => terapkan(terang)).ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
+  });
+})();
+</script>
