@@ -158,7 +158,7 @@ const P={nama:"Usman Naufal",wa:"6288210579673",ig:"https://instagram.com/usmann
 const karya=[
  ["Identitas brand kopi","Desain","Logo, kemasan, dan panduan warna."],
  ["Video peluncuran produk","Video","Reels 30 detik dengan motion graphic."],
- ["Website company profile","Website","Halaman responsif dengan formulir kontak."],
+ ["Kopi Sudut Ruko","Website","Website kedai kopi: daftar menu, pesan lewat WhatsApp, dan info lokasi.","","https://usmannaufal-com.github.io/Kopisudut/"],
  ["Seri poster acara","Desain","Poster dan materi media sosial."],
  ["Kereta melaju","Foto","","foto1.jpg"],
  ["Gunung dari padang rumput","Foto","","foto2.jpg"],
@@ -174,7 +174,7 @@ const karya=[
 const $=id=>document.getElementById(id);
 document.querySelectorAll("[data-name]").forEach(e=>e.textContent=P.nama);
 if(P.foto){const i=new Image();i.src=P.foto;i.alt="Foto "+P.nama;$("foto").replaceChildren(i)}
-$("works").innerHTML=karya.map((w,i)=>w[3]?`<a class="work foto-karya" data-c="${w[1]}" href="${w[3]}" target="_blank" rel="noopener"><img src="${w[3]}" alt="${w[0]}" loading="lazy"></a>`:`<article class="work" data-c="${w[1]}"><div class="thumb" style="--a:${110+i*55}deg"></div><h3>${w[0]}</h3><p>${w[2]}</p></article>`).join("");
+$("works").innerHTML=karya.map((w,i)=>w[3]?`<a class="work foto-karya" data-c="${w[1]}" href="${w[3]}" target="_blank" rel="noopener"><img src="${w[3]}" alt="${w[0]}" loading="lazy"></a>`:`<article class="work" data-c="${w[1]}"><div class="thumb" style="--a:${110+i*55}deg"></div><h3>${w[0]}</h3><p>${w[2]}</p>${w[4]?`<a class="btn" href="${w[4]}" target="_blank" rel="noopener">Lihat website</a>`:""}</article>`).join("");
 ["Semua",...new Set(karya.map(w=>w[1]))].forEach((c,i)=>{
  const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",!i);
  b.onclick=()=>{[...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("works").scrollLeft=0;
